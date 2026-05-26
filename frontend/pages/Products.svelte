@@ -5,6 +5,7 @@
 
     let showForm = $state(false);
     let loading = $state(false);
+    let canManageProducts = $derived(authService.data.user?.role === "admin");
 
     $effect(() => {
         loading = true;
@@ -39,7 +40,9 @@
                 productos ({productService.stats.activos} activos)
             </p>
         </div>
-        <button class="btn-add" onclick={openCreate}> + Nuevo Producto </button>
+        {#if canManageProducts}
+            <button class="btn-add" onclick={openCreate}>Nuevo Producto</button>
+        {/if}
     </header>
 
     <div class="search-container">
@@ -67,7 +70,9 @@
                         <th>Nombre</th>
                         <th>Precio</th>
                         <th>Estado</th>
-                        <th>Acciones</th>
+                            {#if canManageProducts}
+                                <th>Acciones</th>
+                            {/if}
                     </tr>
                 </thead>
                 <tbody>
@@ -84,20 +89,19 @@
                                     {p.activo ? "✅ Activo" : "❌ Inactivo"}
                                 </span>
                             </td>
-                            <td class="actions">
-                                <button
-                                    class="btn-edit"
-                                    onclick={() => openEdit(p)}>Editar</button
-                                >
-
-                                {#if authService.data.user?.role === "admin"}
+                            {#if canManageProducts}
+                                <td class="actions">
+                                    <button
+                                        class="btn-edit"
+                                        onclick={() => openEdit(p)}>Editar</button
+                                    >
                                     <button
                                         class="btn-delete"
                                         onclick={() => confirmDelete(p.id)}
                                         >Borrar</button
                                     >
-                                {/if}
-                            </td>
+                                </td>
+                            {/if}
                         </tr>
                     {/each}
                 </tbody>

@@ -2,6 +2,7 @@
     import Login from "./pages/Login.svelte";
     import Products from "./pages/Products.svelte";
     import Profile from "./pages/Profile.svelte"; // Nueva pantalla
+    import Users from "./pages/Users.svelte";
     import Navbar from "./components/Navbar.svelte"; // Componente para la barra
     import { authService } from "./services/auth.svelte.js";
 </script>
@@ -17,6 +18,8 @@
                 <Products />
             {:else if authService.data.currentPage === "perfil"}
                 <Profile />
+            {:else if authService.data.currentPage === "usuarios"}
+                <Users />
             {/if}
         </div>
     {/if}
